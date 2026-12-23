@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problems &amp; Answers — Guidance Desk (DRIEMS SOET)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#fff8f0', 100: '#feecd6', 200: '#fcd5aa', 300: '#f8b774',
+              400: '#f0923e', 500: '#e07a22', 600: '#c96515', 700: '#a84f10',
+              800: '#2b303a', 900: '#1f232b'
+            },
+            campus: {
+              ivory: '#faf7f2', sand: '#e8e0d4', slate: '#2b303a',
+              deep: '#14171d', card: '#1d212a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="faq" class="min-h-screen bg-campus-ivory text-campus-slate dark:bg-campus-deep dark:text-slate-100 transition-colors duration-200 flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/92 dark:bg-campus-card/92 backdrop-blur-md border-b border-campus-sand dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-left shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-bold tracking-tight text-slate-900 dark:text-white">Guidance Desk</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">DRIEMS University · SOET</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+          <i data-lucide="home" class="w-4 h-4"></i> Welcome
+        </a>
+        <a href="faq.html" class="nav-btn nav-link-active px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i> Problems &amp; Answers
+          <span id="navSavedBadge" class="hidden ml-0.5 text-[11px] px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 font-semibold">0</span>
+        </a>
+        <a href="ask.html" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+          <i data-lucide="message-square-plus" class="w-4 h-4"></i> Ask a Question
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggle" aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg border border-campus-sand dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-lg border border-campus-sand dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-campus-sand dark:border-slate-800 bg-white dark:bg-campus-card px-4 py-3 space-y-1">
+      <a href="index.html" class="nav-btn block w-full px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <i data-lucide="home" class="w-4 h-4"></i> Welcome
+      </a>
+      <a href="faq.html" class="nav-btn nav-link-active block w-full px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2.5">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i> Problems &amp; Answers
+      </a>
+      <a href="ask.html" class="nav-btn block w-full px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <i data-lucide="message-square-plus" class="w-4 h-4"></i> Ask a Question
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full fade-in">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300 mb-1">DRIEMS University · SOET</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Problems &amp; Answers</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pre-saved step-by-step campus guides. Press <kbd class="px-1.5 py-0.5 text-[11px] font-mono rounded bg-slate-200 dark:bg-slate-800">/</kbd> anytime to search.</p>
+        </div>
+        <a href="ask.html" class="btn-warm self-start sm:self-auto px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold flex items-center gap-2 shrink-0">
+          <i data-lucide="help-circle" class="w-4 h-4"></i> Still need help?
+        </a>
+      </div>
+
+      
+
+      <!-- Sticky Search + Filters -->
+      <div class="sticky top-16 z-20 bg-campus-ivory/95 dark:bg-campus-deep/95 backdrop-blur-sm py-3 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="faqSearchInput"
+            placeholder="Search by problem, form, document, or keyword (e.g. bonafide, tc, bus, backlog)..."
+            autocomplete="off"
+            class="w-full pl-11 pr-10 py-3 rounded-xl bg-white dark:bg-campus-card border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-sm"
+          />
+          <button type="button" id="faqClearBtn" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="categoryPills" class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-3 mb-4">
+        <span id="faqResultCount">Showing 20 guides</span>
+        <button type="button" id="expandToggleAll" class="font-medium text-brand-600 dark:text-brand-300 hover:underline">Expand all</button>
+      </div>
+
+      <div id="faqList" class="space-y-3"></div>
+
+      <div id="faqEmptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-campus-card p-10 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-500">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-semibold text-base mb-1">No matching guide found</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          Try a shorter keyword like
+          <button type="button" data-empty-try="certificate" class="text-brand-600 dark:text-brand-300 font-medium hover:underline">certificate</button>,
+          <button type="button" data-empty-try="fee" class="text-brand-600 dark:text-brand-300 font-medium hover:underline">fee</button>, or
+          <button type="button" data-empty-try="exam" class="text-brand-600 dark:text-brand-300 font-medium hover:underline">exam</button>
+          — or send your question to our team so we can answer it and add it here.
+        </p>
+        <button type="button" id="askFromEmptyBtn" class="btn-warm mt-5 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold inline-flex items-center gap-2">
+          <i data-lucide="message-square-plus" class="w-4 h-4"></i> Ask This Question
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-campus-sand dark:border-slate-800 bg-white dark:bg-slate-900/80 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div><strong class="text-slate-700 dark:text-slate-200">Guidance Desk</strong> · DRIEMS University (School of Engineering &amp; Technology)</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-300 transition">Welcome</a>
+        <a href="faq.html" class="hover:text-brand-600 dark:hover:text-brand-300 transition">Problems &amp; Answers</a>
+        <a href="ask.html" class="hover:text-brand-600 dark:hover:text-brand-300 transition">Ask a Question</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast-anim fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-campus-slate dark:bg-white text-white dark:text-campus-slate px-4 py-3 text-sm font-medium shadow-xl flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+    <span id="toastText">Done</span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

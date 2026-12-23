@@ -1,0 +1,334 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Nav Sliding Underline ---------- */
+.nav-btn {
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+header nav .nav-btn::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: #e07a22;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+header nav .nav-btn:hover::after,
+header nav .nav-btn.nav-link-active::after {
+  transform: scaleX(1);
+}
+.nav-link-active {
+  background: rgba(224, 122, 34, 0.12);
+  color: #a84f10;
+  font-weight: 600;
+}
+.dark .nav-link-active {
+  background: rgba(240, 146, 62, 0.20);
+  color: #f8b774;
+}
+
+/* ---------- Hero with Local SOET Entrance Photo + Ken Burns Drift ---------- */
+.soet-hero {
+  position: relative;
+  background-color: #1f232b;
+  overflow: hidden;
+}
+.soet-hero > .relative {
+  position: relative;
+  z-index: 2;
+}
+.soet-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../Pimages/block1.jpg');
+  background-size: cover;
+  background-position: center 42%;
+  animation: kenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.soet-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(24, 28, 36, 0.72) 0%,
+    rgba(43, 48, 58, 0.52) 55%,
+    rgba(168, 79, 16, 0.45) 100%
+  );
+}
+@keyframes kenBurns {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.055); }
+}
+
+/* ---------- Hero Search Bar Warm Halo ---------- */
+.hero-search-shell {
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.hero-search-shell:hover {
+  box-shadow: 0 18px 40px -12px rgba(224, 122, 34, 0.35), 0 0 0 3px rgba(240, 146, 62, 0.25);
+}
+.hero-search-shell:focus-within {
+  box-shadow: 0 20px 44px -10px rgba(224, 122, 34, 0.42), 0 0 0 4px rgba(240, 146, 62, 0.38);
+  transform: translateY(-1px);
+}
+
+/* ---------- Quick Chip Warm Lift ---------- */
+[data-quick-search] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+[data-quick-search]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(248, 183, 116, 0.7);
+}
+[data-quick-search]:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---------- Highlight & Page Fade ---------- */
+mark.hl {
+  background: #fef08a;
+  color: #1e293b;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.dark mark.hl {
+  background: #854d0e;
+  color: #fef9c3;
+}
+.fade-in {
+  animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Staggered Hero Entrance ---------- */
+.stagger-in {
+  opacity: 0;
+  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.14s; }
+.stagger-3 { animation-delay: 0.22s; }
+.stagger-4 { animation-delay: 0.30s; }
+.stagger-5 { animation-delay: 0.38s; }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Category Cards Warm Lift + Top Stripe ---------- */
+.cat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e07a22, #f8b774);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -12px rgba(224, 122, 34, 0.24);
+  border-color: #f0923e;
+}
+.cat-card:hover::before {
+  transform: scaleX(1);
+}
+.cat-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ---------- FAQ Cards Left Accent Stripe + Accordion ---------- */
+.faq-card {
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.faq-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 999px 999px 0;
+  background: #e07a22;
+  transform: scaleY(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-card:hover::before,
+.faq-card.is-open::before {
+  transform: scaleY(1);
+}
+.faq-card:hover {
+  box-shadow: 0 10px 24px -14px rgba(43, 48, 58, 0.22);
+}
+.faq-body-anim {
+  animation: accordionIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes accordionIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Buttons, Pulse Dot, Bookmark Pop, Toast ---------- */
+.btn-warm {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-warm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -6px rgba(224, 122, 34, 0.45);
+}
+.btn-warm:active {
+  transform: translateY(0) scale(0.97);
+}
+@keyframes popIn {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+.pop-once {
+  animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+.live-dot {
+  animation: livePulse 2.4s ease-in-out infinite;
+}
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-anim {
+  animation: toastSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Checklist Row Hover ---------- */
+.check-row {
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.check-row:hover {
+  transform: translateX(2px);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .soet-hero::before { transform: none !important; }
+  .stagger-in, .reveal { opacity: 1 !important; transform: none !important; }
+}
+/* ---------- Warm Button Sheen Sweep ---------- */
+.btn-warm {
+  position: relative;
+  overflow: hidden;
+}
+.btn-warm::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-warm:hover::after {
+  left: 140%;
+}
+
+/* ---------- Staggered FAQ Card Entrance ---------- */
+@keyframes cardGlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.faq-card {
+  animation: cardGlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Top Scroll Progress Bar ---------- */
+#scrollProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #e07a22, #f8b774);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ---------- Floating Back-to-Top Button ---------- */
+#backToTopBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #e8e0d4;
+  background: #2b303a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+#backToTopBtn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+#backToTopBtn:hover {
+  background: #e07a22;
+}
