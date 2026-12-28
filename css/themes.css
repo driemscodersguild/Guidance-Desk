@@ -1,0 +1,689 @@
+:root {
+  --bg-image: none;
+  --hover-image: none;
+  --hover-pos: 50% 22%;
+}
+
+html[data-mode="default"] {
+  --u-bg: #FAF7F2;
+  --u-surface: #FFFFFF;
+  --u-border: #E8E0D4;
+  --u-text: #2B303A;
+  --u-muted: #64748B;
+  --u-accent: #E07A22;
+  --u-accent-2: #C96515;
+  --u-glow-1: #E07A22;
+  --u-glow-2: #F59E0B;
+  --u-atmo: none;
+  --u-btn-text: #FFFFFF;
+}
+
+html[data-mode="ironman"] {
+  --u-bg: #0A0304;
+  --u-surface: rgba(28, 8, 11, 0.72);
+  --u-border: rgba(245, 183, 0, 0.36);
+  --u-text: #FFF8EC;
+  --u-muted: rgba(255, 224, 166, 0.82);
+  --u-accent: #F5B700;
+  --u-accent-2: #DC2626;
+  --u-glow-1: #38BDF8;
+  --u-glow-2: #F5B700;
+  --u-atmo:
+    radial-gradient(circle at 78% 24%, rgba(56,189,248,0.18) 0%, transparent 42%),
+    radial-gradient(circle at 18% 12%, rgba(220,38,38,0.34) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(20,5,7,0.84) 0%, rgba(9,3,4,0.8) 50%, rgba(16,4,5,0.9) 100%);
+  --u-btn-text: #1A0406;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='rgba(14,26,38,0.9)' stroke='%23F5B700' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%2338BDF8' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Cpolygon points='16,10 21,19 11,19' fill='%2338BDF8' stroke='%23E0F2FE' stroke-width='1'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="cap"] {
+  --u-bg: #070E1C;
+  --u-surface: rgba(11, 24, 48, 0.72);
+  --u-border: rgba(96, 165, 250, 0.36);
+  --u-text: #F0F6FF;
+  --u-muted: rgba(191, 219, 254, 0.82);
+  --u-accent: #3B82F6;
+  --u-accent-2: #DC2626;
+  --u-glow-1: #60A5FA;
+  --u-glow-2: #EF4444;
+  --u-atmo:
+    radial-gradient(circle at 75% 22%, rgba(59,130,246,0.22) 0%, transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(220,38,38,0.24) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(8,18,38,0.84) 0%, rgba(5,11,24,0.82) 55%, rgba(28,9,14,0.88) 100%);
+  --u-btn-text: #FFFFFF;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23DC2626' stroke='%23991B1B' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%23F8FAFC'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23DC2626'/%3E%3Ccircle cx='16' cy='16' r='4.2' fill='%231D4ED8'/%3E%3Cpolygon points='16,12.2 17,14.9 19.8,14.9 17.5,16.6 18.4,19.3 16,17.6 13.6,19.3 14.5,16.6 12.2,14.9 15,14.9' fill='%23FFFFFF'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="spiderman"] {
+  --u-bg: #0B0614;
+  --u-surface: rgba(28, 8, 18, 0.72);
+  --u-border: rgba(239, 68, 68, 0.38);
+  --u-text: #FFF5F5;
+  --u-muted: rgba(254, 202, 202, 0.82);
+  --u-accent: #EF4444;
+  --u-accent-2: #2563EB;
+  --u-glow-1: #EF4444;
+  --u-glow-2: #3B82F6;
+  --u-atmo:
+    radial-gradient(circle at 20% 20%, rgba(220,38,38,0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(37,99,235,0.26) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(28,6,12,0.84) 0%, rgba(10,6,20,0.82) 55%, rgba(9,20,52,0.88) 100%);
+  --u-btn-text: #FFFFFF;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23EF4444' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 13 L8 7 L5 10'/%3E%3Cpath d='M19 13 L24 7 L27 10'/%3E%3Cpath d='M12 15 L6 13 L3 17'/%3E%3Cpath d='M20 15 L26 13 L29 17'/%3E%3Cpath d='M12 18 L6 20 L4 25'/%3E%3Cpath d='M20 18 L26 20 L28 25'/%3E%3Cpath d='M13 21 L9 26 L7 29'/%3E%3Cpath d='M19 21 L23 26 L25 29'/%3E%3C/g%3E%3Cellipse cx='16' cy='13' rx='3.2' ry='3.5' fill='%23111827' stroke='%23FFFFFF' stroke-width='1'/%3E%3Cellipse cx='16' cy='19.5' rx='4.3' ry='5.2' fill='%23111827' stroke='%23EF4444' stroke-width='1.2'/%3E%3Cpath d='M16 16.5 L17.3 19.5 L16 22.5 L14.7 19.5 Z' fill='%23EF4444'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="doomsday"] {
+  --u-bg: #040906;
+  --u-surface: rgba(8, 22, 15, 0.74);
+  --u-border: rgba(34, 197, 94, 0.38);
+  --u-text: #ECFFF3;
+  --u-muted: rgba(134, 239, 172, 0.82);
+  --u-accent: #22C55E;
+  --u-accent-2: #0F766E;
+  --u-glow-1: #4ADE80;
+  --u-glow-2: #14B8A6;
+  --u-atmo:
+    radial-gradient(circle at 78% 26%, rgba(34,197,94,0.22) 0%, transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(16,185,129,0.16) 0%, transparent 46%),
+    linear-gradient(155deg, rgba(6,16,11,0.86) 0%, rgba(3,8,5,0.84) 55%, rgba(6,22,16,0.9) 100%);
+  --u-btn-text: #02180C;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 C8 2 4 8 4 17 L6 24 L16 30 L26 24 L28 17 C28 8 24 2 16 2 Z' fill='%23064E3B' stroke='%2322C55E' stroke-width='1.5'/%3E%3Cpath d='M16 6 C11 6 8 10 8 16 L9.5 23 L16 27 L22.5 23 L24 16 C24 10 21 6 16 6 Z' fill='%2394A3B8' stroke='%23334155' stroke-width='1.2'/%3E%3Crect x='10' y='13.2' width='4.6' height='2.2' rx='0.6' fill='%234ADE80'/%3E%3Crect x='17.4' y='13.2' width='4.6' height='2.2' rx='0.6' fill='%234ADE80'/%3E%3Cpath d='M12 20.5 H20 M13.5 19 V23 M16 19 V23.5 M18.5 19 V23' stroke='%231E293B' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="wakanda"] {
+  --u-bg: #08060F;
+  --u-surface: rgba(20, 14, 38, 0.72);
+  --u-border: rgba(139, 92, 246, 0.38);
+  --u-text: #F5F3FF;
+  --u-muted: rgba(221, 214, 254, 0.82);
+  --u-accent: #8B5CF6;
+  --u-accent-2: #6D28D9;
+  --u-glow-1: #A78BFA;
+  --u-glow-2: #C084FC;
+  --u-atmo:
+    radial-gradient(circle at 75% 25%, rgba(139,92,246,0.24) 0%, transparent 42%),
+    radial-gradient(circle at 18% 80%, rgba(168,85,247,0.18) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(16,10,32,0.86) 0%, rgba(7,5,14,0.84) 55%, rgba(28,12,52,0.88) 100%);
+  --u-btn-text: #FFFFFF;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 4 L12.5 10 H19.5 L23 4 L25.5 15 L22 26 L16 29.5 L10 26 L6.5 15 Z' fill='%230F0B1E' stroke='%23A78BFA' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M10 15.5 L14.5 17 L10.5 18.2 Z' fill='%23C084FC'/%3E%3Cpath d='M22 15.5 L17.5 17 L21.5 18.2 Z' fill='%23C084FC'/%3E%3Cpath d='M16 11 V18 M12.5 22.5 L16 24.5 L19.5 22.5' stroke='%23E2E8F0' stroke-width='1.1' fill='none'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="strange"] {
+  --u-bg: #0E0914;
+  --u-surface: rgba(26, 16, 32, 0.72);
+  --u-border: rgba(245, 158, 11, 0.38);
+  --u-text: #FFFBEB;
+  --u-muted: rgba(253, 230, 138, 0.82);
+  --u-accent: #F59E0B;
+  --u-accent-2: #B91C1C;
+  --u-glow-1: #FBBF24;
+  --u-glow-2: #EF4444;
+  --u-atmo:
+    radial-gradient(circle at 75% 24%, rgba(245,158,11,0.22) 0%, transparent 42%),
+    radial-gradient(circle at 20% 80%, rgba(185,28,28,0.24) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(28,12,24,0.86) 0%, rgba(12,8,20,0.84) 55%, rgba(42,14,14,0.88) 100%);
+  --u-btn-text: #1A0B02;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='rgba(26,12,6,0.85)' stroke='%23F59E0B' stroke-width='2' stroke-dasharray='4 2'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='none' stroke='%23FBBF24' stroke-width='1.5' transform='rotate(45 16 16)'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%234ADE80' stroke='%23FDE68A' stroke-width='1'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="hulk"] {
+  --u-bg: #050B06;
+  --u-surface: rgba(12, 28, 14, 0.74);
+  --u-border: rgba(132, 204, 22, 0.4);
+  --u-text: #F7FEE7;
+  --u-muted: rgba(217, 249, 157, 0.84);
+  --u-accent: #84CC16;
+  --u-accent-2: #6D28D9;
+  --u-glow-1: #A3E635;
+  --u-glow-2: #9333EA;
+  --u-atmo:
+    radial-gradient(circle at 75% 26%, rgba(132,204,22,0.22) 0%, transparent 44%),
+    radial-gradient(circle at 20% 80%, rgba(109,40,217,0.2) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(10,24,10,0.86) 0%, rgba(5,10,6,0.84) 55%, rgba(28,12,42,0.88) 100%);
+  --u-btn-text: #0A1705;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='6' y='8' width='20' height='16' rx='4' fill='%2365A30D' stroke='%231A2E05' stroke-width='2'/%3E%3Cpath d='M11 8 V16 M16 8 V16 M21 8 V16 M6 16 H26' stroke='%231A2E05' stroke-width='1.8'/%3E%3Crect x='9' y='23' width='14' height='5' rx='2' fill='%237E22CE' stroke='%23F7FEE7' stroke-width='1'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+html[data-mode="superman"] {
+  --u-bg: #071022;
+  --u-surface: rgba(12, 26, 56, 0.72);
+  --u-border: rgba(250, 204, 21, 0.42);
+  --u-text: #FEFCE8;
+  --u-muted: rgba(191, 219, 254, 0.84);
+  --u-accent: #EF4444;
+  --u-accent-2: #2563EB;
+  --u-glow-1: #FACC15;
+  --u-glow-2: #EF4444;
+  --u-atmo:
+    radial-gradient(circle at 75% 22%, rgba(250,204,21,0.18) 0%, transparent 42%),
+    radial-gradient(circle at 20% 80%, rgba(239,68,68,0.22) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(10,28,68,0.84) 0%, rgba(8,16,38,0.84) 55%, rgba(62,12,18,0.86) 100%);
+  --u-btn-text: #FFFFFF;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='8,6 24,6 29,13 16,28 3,13' fill='%23FACC15' stroke='%23DC2626' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='13' fill='%23DC2626'%3ES%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+html:not([data-mode="default"]) body {
+  background-color: var(--u-bg) !important;
+  color: var(--u-text) !important;
+}
+
+#gd-u-bg {
+  position: fixed; inset: -4%; z-index: -2; pointer-events: none;
+  background-image: var(--bg-image);
+  background-size: cover; background-position: center top;
+  opacity: 0; filter: saturate(1.1) contrast(1.06);
+  transition: opacity 0.6s ease;
+  animation: gdBgDrift 22s ease-in-out infinite alternate;
+}
+html:not([data-mode="default"]) #gd-u-bg { opacity: 0.38; }
+@keyframes gdBgDrift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09) translate(-1%, -1%); }
+}
+
+#gd-u-atmo {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--u-atmo);
+  transition: background 0.5s ease;
+}
+
+#gd-u-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+}
+
+.gd-web-net {
+  position: fixed; width: 220px; height: 220px;
+  pointer-events: none; z-index: 2; opacity: 0;
+  transition: opacity 0.45s ease;
+}
+html[data-mode="spiderman"] .gd-web-net { opacity: 0.5; }
+.gd-web-tl { top: 0; left: 0; }
+.gd-web-tr { top: 0; right: 0; transform: scaleX(-1); }
+
+.gd-u-card {
+  position: relative;
+  background: var(--u-surface);
+  border: 1px solid var(--u-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+}
+.gd-u-card:hover {
+  border-color: var(--u-accent);
+  box-shadow: 0 12px 30px -12px var(--u-glow-1), 0 0 20px -8px var(--u-glow-2);
+}
+.gd-u-card .gd-hover-eye {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity 0.35s ease, transform 0.42s ease;
+  background-image:
+    linear-gradient(90deg, rgba(8,6,12,0.92) 18%, rgba(8,6,12,0.46) 62%, transparent 100%),
+    var(--hover-image);
+  background-size: cover;
+  background-position: var(--hover-pos, 50% 24%);
+}
+html:not([data-mode="default"]) .gd-u-card:hover .gd-hover-eye,
+html:not([data-mode="default"]) details[open].gd-u-card .gd-hover-eye {
+  opacity: 0.8; transform: scale(1.01);
+}
+
+.gd-shockwave {
+  position: fixed; width: 22px; height: 22px; border-radius: 9999px;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%) scale(0.3);
+  border: 2.5px solid var(--u-glow-1);
+  box-shadow: 0 0 18px var(--u-glow-1);
+  animation: gdWaveOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes gdWaveOut { to { opacity: 0; transform: translate(-50%, -50%) scale(3.5); } }
+
+.gd-spark {
+  position: fixed; width: 5px; height: 5px; border-radius: 9999px;
+  pointer-events: none; z-index: 9999;
+  animation: gdSparkFly 0.52s ease-out forwards;
+}
+@keyframes gdSparkFly {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1); }
+}
+
+/* Bring wallpaper above solid html background, below page content */
+#gd-u-bg { z-index: 0 !important; }
+#gd-u-atmo { z-index: 0 !important; }
+#gd-u-canvas { z-index: 1 !important; }
+
+html:not([data-mode="default"]) body > *:not(#gd-u-bg):not(#gd-u-atmo):not(#gd-u-canvas):not(.gd-web-net):not(#gd-settings-modal) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Make page sections translucent so the superhero wallpaper shines through */
+html:not([data-mode="default"]) main,
+html:not([data-mode="default"]) section,
+html:not([data-mode="default"]) footer {
+  background-color: transparent !important;
+}
+
+html:not([data-mode="default"]) header {
+  background-color: rgba(8, 6, 14, 0.55) !important;
+  border-color: var(--u-border) !important;
+  backdrop-filter: blur(18px) !important;
+  color: var(--u-text) !important;
+}
+
+/* Turn existing white/dark cards into frosted superhero glass cards */
+html:not([data-mode="default"]) .bg-white,
+html:not([data-mode="default"]) .bg-campus-card,
+html:not([data-mode="default"]) [class*="bg-white/"],
+html:not([data-mode="default"]) details,
+html:not([data-mode="default"]) article {
+  background-color: var(--u-surface) !important;
+  border-color: var(--u-border) !important;
+  color: var(--u-text) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+html:not([data-mode="default"]) details:hover,
+html:not([data-mode="default"]) article:hover,
+html:not([data-mode="default"]) .rounded-2xl:hover {
+  border-color: var(--u-accent) !important;
+  box-shadow: 0 12px 32px -12px var(--u-glow-1), 0 0 18px -6px var(--u-glow-2) !important;
+}
+
+/* Auto-reveal hero eye / chest photo inside EVERY hovered/open card */
+html:not([data-mode="default"]) details::before,
+html:not([data-mode="default"]) article::before,
+html:not([data-mode="default"]) .gd-u-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.35s ease, transform 0.4s ease;
+  background-image:
+    linear-gradient(90deg, rgba(8, 6, 12, 0.9) 18%, rgba(8, 6, 12, 0.48) 62%, transparent 100%),
+    var(--hover-image);
+  background-size: cover;
+  background-position: var(--hover-pos, 50% 24%);
+}
+
+html:not([data-mode="default"]) details:hover::before,
+html:not([data-mode="default"]) details[open]::before,
+html:not([data-mode="default"]) article:hover::before {
+  opacity: 0.82;
+  transform: scale(1.01);
+}
+
+html:not([data-mode="default"]) details > *,
+html:not([data-mode="default"]) article > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Recolor orange brand buttons & headings to match active superhero */
+html:not([data-mode="default"]) .bg-brand-500,
+html:not([data-mode="default"]) .bg-brand-600 {
+  background: linear-gradient(135deg, var(--u-accent), var(--u-accent-2)) !important;
+  color: var(--u-btn-text) !important;
+  box-shadow: 0 0 18px -4px var(--u-glow-1) !important;
+}
+
+html:not([data-mode="default"]) .text-brand-500,
+html:not([data-mode="default"]) .text-brand-600,
+html:not([data-mode="default"]) .text-brand-700 {
+  color: var(--u-accent) !important;
+}
+
+/* Make sure text stays crisp & readable in superhero modes */
+html:not([data-mode="default"]) h1,
+html:not([data-mode="default"]) h2,
+html:not([data-mode="default"]) h3 {
+  color: var(--u-text) !important;
+}
+html:not([data-mode="default"]) p {
+  color: var(--u-muted);
+}
+/* 1. Hide the default campus building photo in hero during superhero modes */
+html:not([data-mode="default"]) .hero-bg,
+html:not([data-mode="default"]) img[src*="block1"],
+html:not([data-mode="default"]) [style*="block1"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 2. Make the superhero wallpaper bold & crisp */
+html:not([data-mode="default"]) #gd-u-bg {
+  opacity: 0.62 !important;
+  z-index: 0 !important;
+}
+
+/* 3. Fix dark text on dark superhero header, hero & stat cards */
+html:not([data-mode="default"]) header,
+html:not([data-mode="default"]) header a,
+html:not([data-mode="default"]) header span,
+html:not([data-mode="default"]) header button {
+  color: var(--u-text) !important;
+}
+
+html:not([data-mode="default"]) .text-campus-ink,
+html:not([data-mode="default"]) .text-slate-900,
+html:not([data-mode="default"]) .text-slate-800,
+html:not([data-mode="default"]) .text-slate-700,
+html:not([data-mode="default"]) .text-slate-600 {
+  color: var(--u-text) !important;
+}
+
+html:not([data-mode="default"]) .text-campus-muted,
+html:not([data-mode="default"]) .text-slate-500,
+html:not([data-mode="default"]) p {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* 4. Make stat numbers & accent labels glow cleanly */
+html:not([data-mode="default"]) .text-2xl,
+html:not([data-mode="default"]) .text-3xl {
+  color: var(--u-accent) !important;
+}
+
+/* 5. Make the search bar sleek dark glass */
+html:not([data-mode="default"]) input[type="text"],
+html:not([data-mode="default"]) input[type="search"],
+html:not([data-mode="default"]) textarea {
+  color: #FFFFFF !important;
+}
+html:not([data-mode="default"]) input::placeholder,
+html:not([data-mode="default"]) textarea::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+html:not([data-mode="default"]) .soet-hero::before {
+  background-image: var(--bg-image) !important;
+  background-position: var(--hover-pos, center 25%) !important;
+  opacity: 0.92 !important;
+}
+
+html:not([data-mode="default"]) .soet-hero::after {
+  background: var(--u-atmo) !important;
+  opacity: 0.72 !important;
+}
+/* 1. Sticky FAQ search/filter bar -> dark translucent glass */
+html:not([data-mode="default"]) .bg-campus-cream,
+html:not([data-mode="default"]) .bg-campus-ivory,
+html:not([data-mode="default"]) [class*="bg-campus-cream"],
+html:not([data-mode="default"]) [class*="bg-campus-ivory"],
+html:not([data-mode="default"]) .bg-slate-50,
+html:not([data-mode="default"]) .bg-slate-100,
+html:not([data-mode="default"]) .bg-gray-50,
+html:not([data-mode="default"]) .bg-gray-100,
+html:not([data-mode="default"]) .bg-amber-50,
+html:not([data-mode="default"]) .bg-orange-50 {
+  background-color: rgba(10, 14, 18, 0.78) !important;
+  border-color: var(--u-border) !important;
+  color: var(--u-text) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* 2. Make "Open now" / "Closed now" status badges super readable */
+html:not([data-mode="default"]) [class*="bg-emerald-50"],
+html:not([data-mode="default"]) [class*="bg-emerald-100"],
+html:not([data-mode="default"]) [class*="bg-green-50"] {
+  background-color: rgba(34, 197, 94, 0.22) !important;
+  color: #4ADE80 !important;
+  border: 1px solid rgba(74, 222, 128, 0.45) !important;
+}
+
+html:not([data-mode="default"]) [class*="bg-rose-50"],
+html:not([data-mode="default"]) [class*="bg-red-50"],
+html:not([data-mode="default"]) [class*="bg-slate-100"],
+html:not([data-mode="default"]) [class*="bg-slate-200"] {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* 3. Hover hero eye / chest photo on ALL FAQ cards in faq.html */
+html:not([data-mode="default"]) #faqList > *,
+html:not([data-mode="default"]) .faq-card,
+html:not([data-mode="default"]) [data-faq-id] {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+html:not([data-mode="default"]) #faqList > *::before,
+html:not([data-mode="default"]) .faq-card::before,
+html:not([data-mode="default"]) [data-faq-id]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.35s ease, transform 0.4s ease;
+  background-image:
+    linear-gradient(90deg, rgba(8, 6, 12, 0.9) 18%, rgba(8, 6, 12, 0.42) 62%, transparent 100%),
+    var(--hover-image);
+  background-size: cover;
+  background-position: var(--hover-pos, 50% 24%);
+}
+
+html:not([data-mode="default"]) #faqList > *:hover::before,
+html:not([data-mode="default"]) .faq-card:hover::before,
+html:not([data-mode="default"]) [data-faq-id]:hover::before {
+  opacity: 0.78;
+  transform: scale(1.01);
+}
+
+html:not([data-mode="default"]) #faqList > * > *,
+html:not([data-mode="default"]) .faq-card > *,
+html:not([data-mode="default"]) [data-faq-id] > * {
+  position: relative;
+  z-index: 1;
+}
+html:not([data-mode="default"]) main article,
+html:not([data-mode="default"]) main div.rounded-2xl.border {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+html:not([data-mode="default"]) main article::before,
+html:not([data-mode="default"]) main div.rounded-2xl.border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.32s ease, transform 0.4s ease;
+  background-image:
+    linear-gradient(90deg, rgba(6, 12, 10, 0.88) 12%, rgba(6, 12, 10, 0.32) 60%, rgba(6, 12, 10, 0.08) 100%),
+    var(--hover-image);
+  background-size: cover;
+  background-position: var(--hover-pos, 50% 24%);
+}
+
+html:not([data-mode="default"]) main article:hover::before,
+html:not([data-mode="default"]) main div.rounded-2xl.border:hover::before {
+  opacity: 0.9 !important;
+  transform: scale(1.01) !important;
+}
+
+html:not([data-mode="default"]) main article > *,
+html:not([data-mode="default"]) main div.rounded-2xl.border > * {
+  position: relative;
+  z-index: 1;
+}
+/* Lock Hidden Settings modal dead-center in the viewport */
+#gd-settings-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#gd-settings-modal.flex {
+  display: flex !important;
+}
+#gd-settings-modal > .gd-u-card {
+  position: relative !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  margin: auto !important;
+}
+
+/* Also enable hover hero reveal on Home category/stat link cards */
+html:not([data-mode="default"]) main a.rounded-2xl {
+  position: relative !important;
+  overflow: hidden !important;
+}
+html:not([data-mode="default"]) main a.rounded-2xl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.32s ease, transform 0.4s ease;
+  background-image:
+    linear-gradient(90deg, rgba(6, 12, 10, 0.88) 12%, rgba(6, 12, 10, 0.32) 60%, rgba(6, 12, 10, 0.08) 100%),
+    var(--hover-image);
+  background-size: cover;
+  background-position: var(--hover-pos, 50% 24%);
+}
+html:not([data-mode="default"]) main a.rounded-2xl:hover::before {
+  opacity: 0.88 !important;
+  transform: scale(1.01) !important;
+}
+html:not([data-mode="default"]) main a.rounded-2xl > * {
+  position: relative;
+  z-index: 1;
+}
+html:not([data-mode="default"]) #gd-u-atmo {
+  display: none !important;
+}
+
+html:not([data-mode="default"]) #gd-u-bg {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-image: var(--bg-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.42 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+html:not([data-mode="default"]) body {
+  background-color: #050508 !important;
+  background-image: none !important;
+}
+
+html:not([data-mode="default"]) body > *:not(#gd-u-bg):not(#gd-u-canvas):not(.gd-web-net):not(#gd-settings-modal) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+html:not([data-mode="default"]) .soet-hero,
+html:not([data-mode="default"]) .soet-hero::before,
+html:not([data-mode="default"]) .soet-hero::after,
+html:not([data-mode="default"]) main,
+html:not([data-mode="default"]) main > div,
+html:not([data-mode="default"]) section,
+html:not([data-mode="default"]) footer,
+html:not([data-mode="default"]) div.sticky.top-16 {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not([data-mode="default"]) .cat-card,
+html:not([data-mode="default"]) .faq-card {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: rgba(12, 10, 16, 0.72) !important;
+}
+
+html:not([data-mode="default"]) .cat-card::before,
+html:not([data-mode="default"]) .faq-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: inherit !important;
+  transform: none !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: var(--hover-image) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: var(--hover-pos, 50% 25%) !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease, background-position 0.4s ease !important;
+}
+
+html:not([data-mode="default"]) .cat-card::after,
+html:not([data-mode="default"]) .faq-card::after {
+  display: none !important;
+}
+
+html:not([data-mode="default"]) .cat-card:hover::before,
+html:not([data-mode="default"]) .faq-card:hover::before {
+  opacity: 0.52 !important;
+}
+
+html:not([data-mode="default"]) .faq-card.is-open::before {
+  background-position: center center !important;
+  background-size: cover !important;
+  opacity: 0.68 !important;
+}
+
+html:not([data-mode="default"]) .cat-card > *,
+html:not([data-mode="default"]) .faq-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+}
+
+html:not([data-mode="default"]) .faq-card.is-open .check-row {
+  background: rgba(10, 8, 14, 0.58) !important;
+}
+
+html:not([data-mode="default"]) .faq-card.is-open div.rounded-xl.border {
+  background: rgba(10, 8, 14, 0.52) !important;
+}
+html:not([data-mode="default"]) body.bg-campus-ivory,
+html:not([data-mode="default"]) body.bg-campus-cream,
+html:not([data-mode="default"]) body {
+  background-color: #050508 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
