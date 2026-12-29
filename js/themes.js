@@ -213,7 +213,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
 
   modal.querySelectorAll("[data-gd-mode]").forEach(b =>
-    b.addEventListener("click", () => { window.gdApplyMode(b.dataset.gdMode); syncSettings(); })
+    b.addEventListener("click", () => {
+      const m = b.dataset.gdMode;
+      if (window.gdPlayTransition) {
+        window.gdPlayTransition(m, () => { window.gdApplyMode(m); syncSettings(); });
+      } else {
+        window.gdApplyMode(m); syncSettings();
+      }
+    })
   );
   modal.querySelectorAll("[data-gd-theme]").forEach(b =>
     b.addEventListener("click", () => { window.gdApplyAppearance(b.dataset.gdTheme); syncSettings(); })
