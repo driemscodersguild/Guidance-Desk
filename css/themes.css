@@ -696,3 +696,16 @@ html:not([data-mode="default"]) body > #gd-fx-layer,
   z-index: 2147483000 !important;
   pointer-events: none !important;
 }
+html[data-mode="batman"] {
+  --u-bg: #050608;
+  --u-surface: rgba(14, 16, 22, 0.84);
+  --u-border: rgba(250, 204, 21, 0.36);
+  --u-text: #f8fafc;
+  --u-muted: rgba(203, 213, 225, 0.8);
+  --u-accent: #facc15;
+  --u-accent-2: #64748b;
+  --u-glow-1: #facc15;
+  --u-glow-2: #94a3b8;
+  --u-btn-text: #050608;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 36'%3E%3Cpath d='M32,4 C30,10 27,11 25,11 C22,7 19,6 15,6 C10,6 4,10 1,18 C8,16 14,19 16,26 C21,21 26,22 32,32 C38,22 43,21 48,26 C50,19 56,16 63,18 C60,10 54,6 49,6 C45,6 42,7 39,11 C37,11 34,10 32,4 Z' fill='%23050608' stroke='%23facc15' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 16 9, auto;
+}

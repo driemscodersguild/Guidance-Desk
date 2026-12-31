@@ -19,6 +19,12 @@
     @keyframes gdSonicBlur{0%{transform:translate(-120%,20%) skewX(-24deg);opacity:0}45%{transform:translate(0,0) skewX(-24deg);opacity:0.96}60%{transform:translate(10%,-2%) skewX(-24deg);opacity:0.9}100%{transform:translate(130%,-20%) skewX(-24deg);opacity:0}}
     @keyframes gdCrestFlash{0%,24%{opacity:0;transform:translate(-50%,-50%) scale(0.35)}48%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}66%{opacity:0.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
     @keyframes gdFade{0%{opacity:0}48%{opacity:0.88}100%{opacity:0}}
+    @keyframes gdGothamFade{0%{opacity:0}22%,72%{opacity:0.96}100%{opacity:0}}
+    @keyframes gdSignalSweep{0%{opacity:0;transform:translate(-50%,60%) rotate(-18deg) scale(0.7)}28%{opacity:1;transform:translate(-50%,0) rotate(0) scale(1)}68%{opacity:1;transform:translate(-50%,0) rotate(0) scale(1.06)}100%{opacity:0;transform:translate(-50%,-18%) rotate(6deg) scale(1.22)}}
+    @keyframes gdBatSignal{0%{opacity:0;transform:translate(-50%,-50%) scale(0.5)}32%{opacity:1;transform:translate(-50%,-50%) scale(1)}64%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
+    @keyframes gdBatFly{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(var(--sc)) rotate(var(--rot))}16%{opacity:1}82%{opacity:0.95}100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(calc(var(--sc)*1.65)) rotate(calc(var(--rot) + 12deg))}}
+    @keyframes gdBatFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.45)}}
+    @keyframes gdBatRain{0%{transform:translate(0,-100vh);opacity:0}20%{opacity:0.4}100%{transform:translate(-18vw,110vh);opacity:0.1}}
   `;
 
   function ensureLayer() {
@@ -97,6 +103,27 @@
   function crestSVG() {
     return `<svg viewBox="0 0 260 220" style="width:28vmax;height:24vmax;filter:drop-shadow(0 0 30px rgba(250,204,21,0.9));"><polygon points="56,22 204,22 246,78 130,204 14,78" fill="#facc15" stroke="#dc2626" stroke-width="11" stroke-linejoin="round"/><polygon points="66,34 194,34 228,80 130,186 32,80" fill="none" stroke="#dc2626" stroke-width="4"/><path d="M180,62 C164,46 98,46 88,78 C78,108 170,104 166,134 C162,162 102,162 84,142" fill="none" stroke="#dc2626" stroke-width="22" stroke-linecap="round"/></svg>`;
   }
+  function batPath(fill) {
+    return `<svg viewBox="0 0 64 36" style="width:100%;height:100%;overflow:visible;"><path d="M32,4 C30,10 27,11 25,11 C22,7 19,6 15,6 C10,6 4,10 1,18 C8,16 14,19 16,26 C21,21 26,22 32,32 C38,22 43,21 48,26 C50,19 56,16 63,18 C60,10 54,6 49,6 C45,6 42,7 39,11 C37,11 34,10 32,4 Z" fill="${fill}"/></svg>`;
+  }
+
+  function batmanFX() {
+    let bats = "", rain = "";
+    for (let i = 0; i < 18; i++) {
+      const l = i % 2 === 0;
+      const sx = l ? -18 - Math.random() * 14 : 112 + Math.random() * 16;
+      const ex = l ? 115 + Math.random() * 18 : -18 - Math.random() * 16;
+      const sy = 10 + Math.random() * 82, ey = sy + (Math.random() * 34 - 24);
+      const sc = (0.45 + Math.random() * 0.95).toFixed(2);
+      const rot = ((l ? -1 : 1) * (6 + Math.random() * 14)).toFixed(1);
+      const sz = Math.round(48 + Math.random() * 72);
+      bats += `<div style="position:absolute;top:0;left:0;width:${sz}px;height:${Math.round(sz*0.56)}px;--sx:${sx}vw;--sy:${sy}vh;--ex:${ex}vw;--ey:${ey}vh;--sc:${sc};--rot:${rot}deg;animation:gdBatFly 0.95s ${(Math.random()*0.3).toFixed(2)}s cubic-bezier(0.22,1,0.36,1) forwards;filter:drop-shadow(0 0 12px rgba(250,204,21,0.45));"><div style="width:100%;height:100%;animation:gdBatFlap ${(0.18+Math.random()*0.14).toFixed(2)}s ease-in-out infinite;">${batPath("#050608")}</div></div>`;
+    }
+    for (let i = 0; i < 24; i++) {
+      rain += `<div style="position:absolute;top:-120px;left:${Math.round(Math.random()*120)}vw;width:1.5px;height:${Math.round(50+Math.random()*90)}px;background:linear-gradient(180deg,transparent,rgba(250,204,21,0.38));transform:rotate(14deg);animation:gdBatRain 0.78s ${(Math.random()*0.32).toFixed(2)}s linear forwards;"></div>`;
+    }
+    return `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,#1f2937 0%,#090b10 52%,#020305 100%);animation:gdGothamFade 1.05s ease-in-out forwards;"></div>${rain}<div style="position:absolute;bottom:-12vh;left:50%;width:68vmax;height:120vh;background:conic-gradient(from 165deg at 50% 100%,transparent 0deg,rgba(250,204,21,0.48) 14deg,rgba(254,240,138,0.62) 16deg,transparent 32deg);filter:blur(10px);transform-origin:50% 100%;animation:gdSignalSweep 1.05s cubic-bezier(0.22,1,0.36,1) forwards;"></div><div style="position:absolute;top:46%;left:50%;width:32vmax;height:32vmax;border-radius:50%;background:radial-gradient(circle,#fef08a 0%,#facc15 58%,rgba(250,204,21,0.18) 85%,transparent 100%);box-shadow:0 0 100px 30px rgba(250,204,21,0.6);display:flex;align-items:center;justify-content:center;padding:5vmax;animation:gdBatSignal 1.05s cubic-bezier(0.22,1,0.36,1) forwards;">${batPath("#050608")}</div>${bats}`;
+  }
 
   function fxHTML(mode) {
     const d = "0.85s";
@@ -117,6 +144,8 @@
         return `<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(16,185,129,0.72),rgba(4,9,8,0.96) 70%);animation:gdFade ${d} ease-in-out forwards;"></div><div style="position:absolute;top:50%;left:50%;animation:gdCrackSpread ${d} cubic-bezier(0.16,1,0.3,1) forwards;">${cracksSVG()}</div><div style="position:absolute;top:50%;left:50%;width:36vmax;height:36vmax;border-radius:50%;border:10px solid #10b981;box-shadow:0 0 70px #10b981,inset 0 0 50px #064e3b;animation:gdBoomRing ${d} cubic-bezier(0.16,1,0.3,1) forwards;"></div><div style="position:absolute;top:0;bottom:0;left:50%;width:12px;margin-left:-6px;background:linear-gradient(180deg,transparent,#6ee7b7,#ecfdf5,#10b981,transparent);box-shadow:0 0 42px #10b981;animation:gdDoomGlitch ${d} steps(5,end) forwards;"></div>`;
       case "superman":
         return `<div style="position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 14%,rgba(220,38,38,0.82) 34%,rgba(250,204,21,0.86) 48%,rgba(37,99,235,0.9) 64%,transparent 82%);animation:gdSonicBlur ${d} cubic-bezier(0.22,1,0.36,1) forwards;"></div><div style="position:absolute;top:50%;left:50%;width:42vmax;height:42vmax;border-radius:50%;border:10px solid rgba(255,255,255,0.92);box-shadow:0 0 50px #facc15,inset 0 0 40px rgba(37,99,235,0.7);animation:gdBoomRing ${d} cubic-bezier(0.16,1,0.3,1) forwards;"></div><div style="position:absolute;top:50%;left:50%;animation:gdCrestFlash ${d} cubic-bezier(0.22,1,0.36,1) forwards;">${crestSVG()}</div>`;
+        case "batman":
+        return batmanFX();
       default:
         return `<div style="position:absolute;inset:0;background:#faf7f2;animation:gdFade 0.55s ease-in-out forwards;"></div>`;
     }
