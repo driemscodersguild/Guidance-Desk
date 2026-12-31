@@ -7,10 +7,11 @@ window.GD_MODES = {
   wakanda: { name: "Black Panther", tag: "Panther Mask cursor", img: "Pimages/blackpanther.jpg", hoverPos: "52% 20%", colors: ["#8B5CF6", "#6D28D9"] },
   strange: { name: "Doctor Strange", tag: "Sling-Ring cursor", img: "Pimages/doctor.jpg", hoverPos: "50% 28%", colors: ["#F59E0B", "#B91C1C"] },
   hulk: { name: "Hulk", tag: "Gamma Fist cursor", img: "Pimages/hulk.jpg", hoverPos: "56% 22%", colors: ["#84CC16", "#6D28D9"] },
-  superman: { name: "Superman", tag: "S-Crest cursor", img: "Pimages/superman.jpg", hoverPos: "50% 42%", colors: ["#EF4444", "#FACC15"] }
+  superman: { name: "Superman", tag: "S-Crest cursor", img: "Pimages/superman.jpg", hoverPos: "50% 42%", colors: ["#EF4444", "#FACC15"] },
+  batman: { name: "Batman", tag: "Bat cursor + swarm", img: "Pimages/batman.jpg", hoverPos: "50% 24%", colors: ["#0F172A", "#FACC15"] }
 };
 
-const GD_QUESTIONS_KEY = "gd_questions";
+const GD_QUESTIONS_KEY = "gd_soet_submitted";
 
 window.gdApplyMode = function (mode) {
   if (!window.GD_MODES[mode]) mode = "default";
@@ -164,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.appendChild(modal);
 
   const grid = modal.querySelector("#gd-mode-grid");
-  grid.innerHTML = Object.entries(window.GD_MODES).map(([k, m]) => `
+  grid.innerHTML = Object.entries(window.GD_MODES).filter(([k]) => k !== "default").map(([k, m]) => `
     <button data-gd-mode="${k}" class="rounded-xl border p-2.5 text-left transition hover:scale-[1.02]" style="border-color: var(--u-border);">
       <div class="flex gap-1 mb-1.5">
         <span class="w-3.5 h-3.5 rounded-full" style="background:${m.colors[0]};"></span>
