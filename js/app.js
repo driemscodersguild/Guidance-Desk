@@ -132,6 +132,7 @@ function refreshIcons() {
 function applyTheme() {
   document.documentElement.classList.toggle('dark', state.theme === 'dark');
   STORAGE.set('gd_soet_theme', state.theme);
+  localStorage.setItem('gd_theme', state.theme);
 }
 
 function updateSavedBadge() {

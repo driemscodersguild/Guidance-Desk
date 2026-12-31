@@ -31,6 +31,8 @@ window.gdApplyAppearance = function (choice) {
     choice === "dark" ||
     (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
+  localStorage.setItem("gd_soet_theme", JSON.stringify(dark ? "dark" : "light"));
+  if (typeof state !== "undefined") state.theme = dark ? "dark" : "light";
 };
 
 window.gdApplyAppearance(localStorage.getItem("gd_theme") || "light");
